@@ -2,7 +2,7 @@ Secure Memory is always useful to provide safer environments for developers to s
 
 The 3 core processes of secure memory will be:
 <ul>
-    <li>[MemZero(Memory Zero)](MemZero)</li>
+    <li>[MemZero(Memory Zero)](https://github.com/Chewhern/ASodium/wiki/MemZero)</li>
     <li>MLock(Memory Lock)</li>
     <li>MUnlock(Memory Unlock)</li>
 </ul>
