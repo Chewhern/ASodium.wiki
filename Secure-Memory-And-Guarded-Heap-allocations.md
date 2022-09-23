@@ -79,4 +79,107 @@ public static void SecureMemoryUnlockString(String Source)
 public static void SecureMemoryUnlockCharArray(Char[] Source)
 ```
 
-# Guarded Heap Allocations
+# Guarded Heap Allocations (Initial Functions)
+
+```
+public static IntPtr Sodium_Malloc(ref Boolean IsZero,long Size)
+public static IntPtr Sodium_AllocArray(ref Boolean IsZero, long ArrayLength, long ArrayElementSizeInBytes)
+public static void Sodium_Free(IntPtr intPtr)
+```
+
+As stated in libsodium documentation, it's uncertain whether the pointer which points to an address can be allocated or can't be allocated. Hence we need a boolean data type to let developer determine whether the pointer is an allocated pointer or a null pointer.
+
+Before you use these functions, make sure that you initialize libsodium library through ``sodium_init()`` or ``SodiumInit.Init()``.
+
+Even though I have written the example code for ``Sodium_Free()`` function, I have no idea what it really does and whether is it working?
+
+Here's the example for 2 of these functions
+```
+Boolean IsZero = true;
+IntPtr MyIntPtr = SodiumGuardedHeapAllocation.Sodium_Malloc(ref IsZero, 32);
+if (IsZero == false) 
+{
+    MessageBox.Show("Successfully allocate space for IntPtr");
+    //Allocated pointer
+}
+else 
+{
+    MessageBox.Show("Failed to allocate space for IntPtr");
+    //Null pointer
+}
+//If the pointer is not zero/null then you can actually use Marshal to put data into the sodium allocated pointer memory
+```
+
+```
+Boolean IsZero = true;
+IntPtr MyIntPtr = SodiumGuardedHeapAllocation.Sodium_AllocArray(ref IsZero,16,1);
+//Since you're allocating for a memory address, you need to decide that memory address what data type
+//was being stored in that particular address
+//For example, is it String? is it Byte[] ? is it Int[] ? is it Char[], each of the data type have
+//their own corresponding size. I am allocating memory for a byte array that has the length of 16.
+if (IsZero == false)
+{
+    MessageBox.Show("Successfully allocate space for IntPtr");
+}
+else
+{
+    MessageBox.Show("Failed to allocate space for IntPtr");
+}
+//If the pointer is not zero/null then you can actually use Marshal to put data into the sodium allocated pointer memory
+```
+
+# Guarded Heap Allocations - Memory Protection Through Permission (Initial Functions)
+
+```
+public static void Sodium_MProtect_NoAccess(IntPtr intPtr) 
+public static void Sodium_MProtect_ReadOnly(IntPtr intPtr)
+public static void Sodium_MProtect_ReadWrite(IntPtr intPtr)
+```
+
+Before you use these functions, make sure that you initialize libsodium library through ``sodium_init()`` or ``SodiumInit.Init()``. The other prerequisite is that the pointer you are putting into these functions parameters must be allocated through libsodium library.
+
+Here's the example for these functions
+```
+Boolean IsZero = true;
+IntPtr MyIntPtr = SodiumGuardedHeapAllocation.Sodium_Malloc(ref IsZero, 32);
+Byte[] RandomByte = new Byte[32];
+Byte[] TestByte = new Byte[32];
+RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider();
+rngCsp.GetBytes(RandomByte);
+if (IsZero == false)
+{
+    //Any attempt to write/read bytes into/from IntPtr is no longer possible through Marshal after Sodium mark the region as no access..
+    SodiumGuardedHeapAllocation.Sodium_MProtect_NoAccess(MyIntPtr);
+    //Marshal.Copy(RandomByte, 0, MyIntPtr, 32);
+}
+```
+
+```
+Boolean IsZero = true;
+IntPtr MyIntPtr = SodiumGuardedHeapAllocation.Sodium_Malloc(ref IsZero, 32);
+Byte[] RandomByte = new Byte[32];
+Byte[] TestByte = new Byte[32];
+RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider();
+rngCsp.GetBytes(RandomByte);
+if (IsZero == false)
+{
+    Marshal.Copy(RandomByte, 0, MyIntPtr, 32);
+    //Any attempt to write bytes into IntPtr is no longer possible through Marshal after Sodium mark the region as read only..
+    SodiumGuardedHeapAllocation.Sodium_MProtect_ReadOnly(MyIntPtr);
+    //Marshal.Copy(RandomByte, 0, MyIntPtr, 32);
+}
+```
+
+```
+Boolean IsZero = true;
+IntPtr MyIntPtr = SodiumGuardedHeapAllocation.Sodium_Malloc(ref IsZero, 32);
+Byte[] RandomByte = new Byte[32];
+RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider();
+rngCsp.GetBytes(RandomByte);
+if (IsZero == false)
+{
+    Marshal.Copy(RandomByte, 0, MyIntPtr, 32);
+    SodiumGuardedHeapAllocation.Sodium_MProtect_ReadWrite(MyIntPtr);
+    //This allows the IntPtr to be able to read and write again..
+}
+```
