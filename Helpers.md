@@ -1,4 +1,4 @@
-**Note: Official explanation please do visit libsodium gitbook for more information.
+**Note: Official explanation please do visit libsodium gitbook for more information.**
 
 # Constant time test for equality
 
