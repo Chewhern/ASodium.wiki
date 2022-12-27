@@ -1,1 +1,53 @@
-Initializing..
+For detailed documentations, kindly refer libsodium. There're also other various functions which I didn't cover in this wiki page, for details kindly refer to this link (https://github.com/Chewhern/ASodium/blob/main/Source/SodiumSecretAeadChaCha20Poly1305.cs)
+
+# Nonce and Key Generation
+
+**Initial Functions**
+```
+public static Byte[] GenerateKey()
+public static Byte[] GeneratePublicNonce()
+```
+
+**Example Code**
+```
+Byte[] Key = SodiumSecretAeadChaCha20Poly1305.GenerateKey();
+Byte[] NoncePublic = SodiumSecretAeadChaCha20Poly1305.GeneratePublicNonce();
+```
+
+# Combined encryption and decryption
+
+**Initial Functions**
+```
+public static Byte[] Encrypt(Byte[] Message, Byte[] NoncePublic, Byte[] Key, Byte[] AdditionalData = null, Byte[] NonceSecurity=null,Boolean ClearKey=false)
+public static Byte[] Decrypt(Byte[] CipherText,Byte[] NoncePublic,Byte[] Key, Byte[] AdditionalData = null, Byte[] NonceSecurity = null,Boolean ClearKey=false)
+```
+
+**Example Code**
+```
+Byte[] RandomData = SodiumRNG.GetRandomBytes(128);
+Byte[] Key = SodiumSecretAeadChaCha20Poly1305.GenerateKey();
+Byte[] NoncePublic = SodiumSecretAeadChaCha20Poly1305.GeneratePublicNonce();
+Byte[] EncryptedData = SodiumSecretAeadChaCha20Poly1305.Encrypt(RandomData, NoncePublic, Key);
+Byte[] DecryptedData = SodiumSecretAeadChaCha20Poly1305.Decrypt(EncryptedData, NoncePublic, Key);
+```
+
+# Detached encryption and decryption
+
+**Initial Functions**
+```
+public static ChaCha20Poly1305DetachedBox CreateDetachedBox(Byte[] Message,Byte[] NoncePublic,Byte[] Key,Byte[] NonceSecurity=null,Byte[] AdditionalData=null,Boolean ClearKey=false)
+public static Byte[] OpenDetachedBox(ChaCha20Poly1305DetachedBox MyDetachedBox, Byte[] NoncePublic, Byte[] Key, Byte[] AdditionalData = null, Byte[] NonceSecurity = null,Boolean ClearKey=false)
+public static Byte[] OpenDetachedBox(Byte[] CipherText,Byte[] MAC , Byte[] NoncePublic, Byte[] Key, Byte[] AdditionalData = null, Byte[] NonceSecurity = null,Boolean ClearKey=false) 
+```
+
+**Example Code**
+```
+Byte[] RandomData = SodiumRNG.GetRandomBytes(128);
+Byte[] Key = SodiumSecretAeadChaCha20Poly1305.GenerateKey();
+Byte[] NoncePublic = SodiumSecretAeadChaCha20Poly1305.GeneratePublicNonce();
+Byte[] DecryptedText1 = new Byte[] { };
+Byte[] DecryptedText2 = new Byte[] { };
+ChaCha20Poly1305DetachedBox MyDetachedBox = SodiumSecretAeadChaCha20Poly1305.CreateDetachedBox(RandomData, NoncePublic, Key);
+DecryptedText1 = SodiumSecretAeadChaCha20Poly1305.OpenDetachedBox(MyDetachedBox, NoncePublic, Key);
+DecryptedText2 = SodiumSecretAeadChaCha20Poly1305.OpenDetachedBox(MyDetachedBox.CipherText, MyDetachedBox.MAC, NoncePublic, Key);
+```
