@@ -52,6 +52,8 @@ RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider();
 rngCsp.GetBytes(RandomByte);
 ResultString=SodiumHelper.BinaryToHex(RandomByte);
 ResultByte = SodiumHelper.HexToBinary(ResultString);
+//This example code was on .Net Framework 4.7.2
+//or .Net 5 Winforms or above
 MessageBox.Show(ResultByte.SequenceEqual(RandomByte).ToString());
 ```
 
@@ -73,6 +75,8 @@ RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider();
 rngCsp.GetBytes(RandomByte);
 ResultString = SodiumHelper.BinaryToBase64(RandomByte);
 ResultByte = SodiumHelper.Base64ToBinary(ResultString,null);
+//This example code was on .Net Framework 4.7.2
+//or .Net 5 Winforms or above
 MessageBox.Show(ResultByte.SequenceEqual(RandomByte).ToString());
 ```
 
@@ -90,6 +94,8 @@ Byte[] ResultByte = new Byte[32];
 RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider();
 rngCsp.GetBytes(RandomByte);
 ResultByte = SodiumHelper.Sodium_Increment(RandomByte);
+//This example code was on .Net Framework 4.7.2
+//or .Net 5 Winforms or above
 MessageBox.Show(ResultByte.SequenceEqual(RandomByte).ToString());
 ```
 
@@ -109,6 +115,8 @@ rngCsp.GetBytes(RandomByte);
 rngCsp.GetBytes(RandomByte2);
 Byte[] ResultByte = new Byte[32];
 ResultByte = SodiumHelper.Sodium_Add(RandomByte, RandomByte2);
+//This example code was on .Net Framework 4.7.2
+//or .Net 5 Winforms or above
 MessageBox.Show("The addition result was "+new System.Numerics.BigInteger(ResultByte).ToString());
 ```
 
@@ -128,6 +136,8 @@ rngCsp.GetBytes(RandomByte);
 rngCsp.GetBytes(RandomByte2);
 Byte[] ResultByte = new Byte[32];
 ResultByte = SodiumHelper.Sodium_Sub(RandomByte, RandomByte2);
+//This example code was on .Net Framework 4.7.2
+//or .Net 5 Winforms or above
 MessageBox.Show("The subtraction result was " + new System.Numerics.BigInteger(ResultByte).ToString());
 ```
 
@@ -153,14 +163,20 @@ Marshal.Copy(RandomByte2, 0, myIntPtr2, 32);
 Result = SodiumHelper.Sodium_Compare(myIntPtr1, myIntPtr2, 32);
 if (Result == -1) 
 {
+    //This example code was on .Net Framework 4.7.2
+    //or .Net 5 Winforms or above
     MessageBox.Show("First number is smaller than second number");
 }
 else if(Result == 0) 
 {
+    //This example code was on .Net Framework 4.7.2
+    //or .Net 5 Winforms or above
     MessageBox.Show("First number is equals to second number");
 }
 else 
 {
+    //This example code was on .Net Framework 4.7.2
+    //or .Net 5 Winforms or above
     MessageBox.Show("First number is greater than second number");
 }
 ```
@@ -182,19 +198,27 @@ rngCsp.GetBytes(RandomByte);
 Result = SodiumHelper.Sodium_Is_Zero(RandomByte);
 if (Result == 1) 
 {
+    //This example code was on .Net Framework 4.7.2
+    //or .Net 5 Winforms or above
     MessageBox.Show("First byte array contains only zero in its elements");
 }
 else 
 {
+    //This example code was on .Net Framework 4.7.2
+    //or .Net 5 Winforms or above
     MessageBox.Show("First byte array does not contain only zero in its elements");
 }
 Result = SodiumHelper.Sodium_Is_Zero(ZeroByte);
 if (Result == 1)
 {
+    //This example code was on .Net Framework 4.7.2
+    //or .Net 5 Winforms or above
     MessageBox.Show("Second byte array contains only zero in its elements");
 }
 else
 {
+    //This example code was on .Net Framework 4.7.2
+    //or .Net 5 Winforms or above
     MessageBox.Show("Second byte array does not contain only zero in its elements");
 }
 ```
