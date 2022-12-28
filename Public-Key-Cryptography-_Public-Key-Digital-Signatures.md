@@ -48,7 +48,7 @@ MyNewKeyPair.ProtectPrivateKey();
 
 # Combined mode signing and verification
 
-In public key cryptography's authenticated encryption, the ciphertext had been appended with MAC computed by Poly1305. Combined mode signing and verification refers to the signature computed had been appended in front of MAC.
+In public key cryptography's authenticated encryption, the ciphertext had been appended with MAC computed by Poly1305. Combined mode signing and verification refers to the signature computed had been appended in front of message.
 
 **Initial Functions**
 ```
