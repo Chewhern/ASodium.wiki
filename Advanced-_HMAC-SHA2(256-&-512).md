@@ -1,5 +1,7 @@
 For detailed documentation, kindly refer to official libsodium.
 
+**I don't really know that is there really a need to include multiple message MAC computation for HMAC as I don't think that HMAC will be used in computing actual MAC as people nowadays I believe will be using Poly1305 or SHAKE or Keccak to compute advanced MAC.**
+
 # HMAC-SHA256
 
 ## Single part message
