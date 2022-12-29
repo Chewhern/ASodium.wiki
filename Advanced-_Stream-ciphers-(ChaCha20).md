@@ -4,7 +4,9 @@ For detailed documentation, kindly refer to official libsodium.
 
 **Let's assume you have 3 messages, each with 32 bytes respectively, the initial counter of the stream cipher is 1, it will produce a temporary key which we called as A, A will then be XOR with Message A to get cipher text or vice versa. For Message B and C, the initial counter will be 2 and 3 which will produce temporary Key B and C.**
 
-**Straight encrypt or decrypt refers to you adjust the initial counter to produce a different key to XOR with your message/data.** 
+**Straight encrypt or decrypt refers to you adjust the initial counter to produce a different key to XOR with your message/data.**
+
+(https://github.com/Chewhern/ASodium/blob/main/Source/SodiumStreamCipherChaCha20.cs)
 
 # ChaCha20 encryption and decryption
 
