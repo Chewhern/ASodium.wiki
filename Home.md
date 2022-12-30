@@ -9,3 +9,5 @@ Those are custom made helper class which enables people to use non-standardized 
 **Use ChaCha20Poly1305,Salsa20Poly1305 and ChaCha20IETFPoly1305 at your own risk.**
 
 **There will be bug fixes, code rework and allow developers to access some native functions which I didn't include within the past versions in future versions.**
+
+[Examples.zip](https://github.com/Chewhern/ASodium/files/10322889/Examples.zip)
